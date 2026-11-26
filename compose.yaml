@@ -1,0 +1,36 @@
+x-healthcheck: &healthcheck
+  test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  interval: 10s
+  timeout: 3s
+  retries: 5
+  start_period: 5s
+
+services:
+  app-api:
+    build:
+      context: .
+      args:
+        SERVICE: app-api
+    environment:
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck: *healthcheck
+
+  content:
+    build:
+      context: .
+      args:
+        SERVICE: content
+    environment:
+      PORT: "3001"
+    healthcheck: *healthcheck
+
+  verification:
+    build:
+      context: .
+      args:
+        SERVICE: verification
+    environment:
+      PORT: "3002"
+    healthcheck: *healthcheck
