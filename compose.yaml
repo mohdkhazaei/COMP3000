@@ -24,6 +24,7 @@ services:
         SERVICE: content
     environment:
       PORT: "3001"
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
     healthcheck: *healthcheck
 
   verification:
