@@ -14,7 +14,7 @@ ARG SERVICE
 ENV NODE_ENV=production
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist/services/${SERVICE}/src/index.js ./index.js
+COPY --from=build /app/dist/services/${SERVICE}/src/ ./
 
 USER node
 CMD ["node", "index.js"]
