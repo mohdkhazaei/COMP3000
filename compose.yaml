@@ -34,4 +34,5 @@ services:
         SERVICE: verification
     environment:
       PORT: "3002"
+      EXA_API_KEY: ${EXA_API_KEY}
     healthcheck: *healthcheck
